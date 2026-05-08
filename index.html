@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyti</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="beast-bg" aria-hidden="true">
+    <div class="bg-layer base-layer">
+      <span class="mist-band mist-band-a"></span>
+      <span class="mist-band mist-band-b"></span>
+      <span class="fire-breath"></span>
+    </div>
+    <div class="bg-layer shadow-layer">
+      <span class="nameless-shadow shadow-left"></span>
+      <span class="nameless-shadow shadow-right"></span>
+    </div>
+    <div class="bg-layer parachutist-layer">
+      <span class="ridge-line"></span>
+      <span class="parachute-silhouette"></span>
+    </div>
+    <div class="bg-layer pighead-layer">
+      <span class="pighead-shape"></span>
+      <span class="fly fly-a"></span>
+      <span class="fly fly-b"></span>
+      <span class="fly fly-c"></span>
+      <span class="fly fly-d"></span>
+    </div>
+    <div class="bg-layer hunt-layer">
+      <span class="hunt-circle"></span>
+      <span class="spear spear-a"></span>
+      <span class="spear spear-b"></span>
+      <span class="spear spear-c"></span>
+      <span class="hunt-fire"></span>
+    </div>
+    <div class="bg-layer officer-layer">
+      <span class="warship"></span>
+      <span class="officer-cap"></span>
+      <span class="final-smoke"></span>
+    </div>
+  </div>
+  <main class="app-shell">
+    <section id="start-screen" class="screen screen-start active" aria-labelledby="main-title">
+      <div class="mist"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Lord of the Flies Literary Personality Quiz</p>
+        <h1 id="main-title">Flyti</h1>
+        <h2>Who Would You Become on the Island?</h2>
+        <div class="opening-text">
+          <p>你醒在海滩上。</p>
+          <p>远处是树林，身后是残骸，天空被洗刷地干干净净。</p>
+          <p>起初，这是一场被迫开始的假期：海浪、阳光、沙滩、果实。</p>
+          <p>可是夜晚降临后，树林里开始有声音。有人说山上有野兽，有人说我们需要火，有人说我们需要猎人。</p>
+          <p>岛用风声呜呜发问：当文明一点点退去，你会变成谁？</p>
+        </div>
+        <div class="opening-text english">
+          <p>You wake on the beach.</p>
+          <p>The woods wait in the distance, wreckage lies behind you, and the sky has been washed clean.</p>
+          <p>At first, it feels like a forced holiday: waves, sun, sand, fruit.</p>
+          <p>But when night falls, the trees begin to make sounds. Someone says there is a beast on the mountain. Someone says we need fire. Someone says we need hunters.</p>
+          <p>The island asks through the wind: when civilization slips away, who will you become?</p>
+        </div>
+        <button id="start-btn" class="primary-btn wake-btn">醒来 / Wake Up</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen screen-quiz" aria-live="polite">
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      <div id="beast-fullscreen" class="beast-fullscreen" hidden aria-hidden="true"></div>
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <div class="topbar">
+            <span id="progress-label">Question 1 / 16</span>
+            <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+          </div>
+          <article class="question-card">
+            <p id="chapter-kicker" class="eyebrow"></p>
+            <h2 id="question-title"></h2>
+            <h3 id="question-title-en"></h3>
+            <div id="question-body" class="question-body"></div>
+            <div id="question-body-en" class="question-body english"></div>
+            <div id="options" class="options"></div>
+          </article>
+        </div>
+
+      </div>
+      <div id="whisper-panel" class="whisper-panel" hidden>
+        <p class="eyebrow"><span class="latin">Island Whisper</span> / 岛屿低语</p>
+        <h2 id="whisper-text">The shell is still whole.</h2>
+      </div>
+    </section>
+
+    <section id="transition-screen" class="screen screen-transition">
+      <div class="transition-panel">
+        <p>岛已经听见了你的选择。</p>
+        <p>在你离开之前，它还想问最后一个问题：</p>
+        <h2>是你在选择，还是你已经被改变？</h2>
+        <div class="english">
+          <p>The island has heard your choices.</p>
+          <p>Before you leave, it wants to ask one final question:</p>
+          <h3>Were you choosing, or had you already been changed?</h3>
+        </div>
+        <button id="reveal-btn" class="primary-btn">查看我的结果 / Reveal My Result</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen screen-result">
+      <article class="result-card">
+        <p class="result-label">你的人格类型是：</p>
+        <p class="result-label english">Your island type is:</p>
+        <h2 id="result-name"></h2>
+        <h3 id="result-subtitle"></h3>
+        <figure class="result-portrait">
+          <img id="result-image" src="" alt="">
+        </figure>
+        <div id="result-copy"></div>
+        <div id="result-copy-en" class="english"></div>
+        <aside id="beast-verdict" class="beast-verdict"></aside>
+        <blockquote id="result-line"></blockquote>
+        <button id="restart-btn" class="secondary-btn blood-btn">醒来</button>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
